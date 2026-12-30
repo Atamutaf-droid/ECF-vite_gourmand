@@ -1,0 +1,1923 @@
+/* Reset CSS: Réinitialise les marges et espacements internes, et uniformise le calcul des dimensions. */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+/* racine: cible l'élément racine, permet reglage ou variables commun à toute la page*/
+:root {/*pseudo-class=<html> pour html,*/ 
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #342d2d;
+}
+
+/*style commun body*/
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}  
+
+/*style commun main*/
+main {
+    flex: 1;
+    padding: 2rem;
+    gap: 2rem;
+    grid-template-rows: auto;
+}
+
+/* page index */
+.index-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+   display: flex;
+   grid-template-columns: repeat(minmax(250px, 1fr));
+
+}
+
+/*index bouton btn*/
+.index-main .btn {
+  display: inline-block;/*pour enlever la bordure par defaut des boutons*/
+  white-space: nowrap;/*pour que le texte du bouton ne se coupe pas sur plusieurs lignes*/
+  margin: 20px auto;
+  text-align: center;/*pour que le texte du bouton soit centré*/
+  padding: 16px;
+  background-color: #280ae8;
+  color: rgb(226, 234, 7);
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;/*pour enlever le soulignement par défaut des liens*/
+}
+
+/*index bouton submit survol*/
+.index-main .btn:hover {
+  background-color: #f43b03;
+  color: #030114;
+  font-weight: bold;
+}
+
+/*index boutons liens: pour enlever le soulignement dans tous les états du lien en bouton*/
+.index-main a.btn:link,
+.index-main a.btn:visited,
+.index-main a.btn:hover,
+.index-main a.btn:focus,
+.index-main a.btn:active {
+  text-decoration: none;
+}
+
+/*index main p */
+.index-main p {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 5px;
+    margin: 5px;
+    font-size: 1rem;    
+}
+
+/*page carte */
+.carte-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/*page carte main*/
+.carte-body .carte-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    grid-template-rows: auto;
+    border: 1px solid #f70505;
+    border-radius: 10px;
+}
+
+/*page carte boutons de selection menu*/
+.carte-main .category-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin: 30px;
+    width: 100%;
+    max-width: 32rem;
+    margin: 30px auto;
+}
+
+/*page carte categories menu p*/
+.carte-main #menu .menu-item p {
+   
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 5px;
+    margin: 5px;
+    font-size: 1rem;
+    color:rgba(12, 12, 12, 0.916)
+}
+
+
+/*page carte boutons de selection menu style*/
+.carte-main .menu-accordion-button,
+.carte-main .drink-accordion-button,
+.carte-main .dessert-accordion-button,
+.carte-main .supplement-accordion-button { /* propriétés communes aux quatre types de boutons */
+ width: 100%;
+ min-height: 3.5rem;
+ box-sizing: border-box;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ text-align: left;
+ justify-content: space-between;
+ padding: 0.75rem 1rem;
+ background-color: #f5f5f7;
+ color: rgb(0, 2, 11);
+ font-size: 1.125rem;
+ cursor: pointer;
+ font-weight: bold;
+ border: none;
+}
+
+/*page carte barre ou trait discret en bas des boutons de selection menu*/
+.carte-main .menu-category {
+    width: 100%;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #d8d2c8;
+}
+
+
+/*page carte boutons de selection menu survol*/
+.carte-main .menu-accordion-button:hover {
+  background-color: #f4e409;
+}
+
+/* Page carte : Cercle de taille fixe ; le signe interne est centré séparément. */
+.carte-main .accordion-icon {
+    display: inline-flex;
+    flex:  0 0 30px; /*modifier la taille des petits cercle*/
+    align-items: center;
+    justify-content: center;
+    border: 2px solid currentColor;/*modifie la couleur des cercles en fonction de la couleur du texte*/
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 30px;/*modifier la taille du + ou -*/
+    font-weight: bold;
+    box-sizing: border-box;
+
+}
+
+/* Page carte : Ajuste optiquement le signe dans la boîte flex pour le centrer dans le cercle. */
+.carte-main .accordion-icon .icon-symbol {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    line-height: 1;
+    transform: translateY(4px);
+}
+/* Utilise le vrai signe moins et conserve le centrage du signe plus. */
+.carte-main .accordion-icon.is-minus .icon-symbol {
+    font-size: 30px;
+    line-height: 1;
+    transform: translateY(4px);
+}
+
+
+/* Masque uniquement les plats du menu portant l'attribut hidden. */
+.carte-main #menu .menu-item[hidden] {
+    display: none;
+}
+
+/*page carte barre ou trait discret en bas des boutons de selection boissons*/
+.carte-main .drink-category1 {
+    width: 100%;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #d8d2c8;
+}
+
+
+
+/* Masque uniquement les plats portant l'attribut hidden dans les boissons. */
+.carte-main #drinks .drink-item[hidden] {
+    display: none;
+}
+
+/*page carte categories boissons p*/
+.carte-main #drinks .drink-item p {
+   
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 5px;
+    margin: 5px;
+    font-size: 1rem;
+    color:rgba(12, 12, 12, 0.916)
+}
+
+
+/*page carte barre ou trait discret en bas des boutons de selection des boissons*/
+.carte-main .drink-category {
+    width: 100%;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #d8d2c8;
+}
+
+
+/*page carte boutons de selection survol boissons*/
+.carte-main .drink-accordion-button:hover {
+  background-color: #f4e409;
+}
+
+
+
+/*page carte categories desserts p*/
+.carte-main #desserts .dessert-item p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 5px;
+    margin: 5px;
+    font-size: 1rem;
+    color:rgba(12, 12, 12, 0.916)
+}
+
+/*page carte boutons de selection survol desserts*/
+.carte-main .dessert-accordion-button:hover {
+  background-color: #f4e409;
+}
+
+
+
+/*page carte barre ou trait discret en bas des boutons de selection supplements*/
+.carte-main .supplement-category {
+    width: 100%;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #d8d2c8;
+}
+
+
+
+
+/*page carte boutons de selection survol supplements*/
+.carte-main .supplement-accordion-button:hover {
+  background-color: #f4e409;
+}
+
+
+/*page carte categories supplements p*/
+.carte-main #supplements .supplement-item p {
+   
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 5px;
+    margin: 5px;
+    font-size: 1rem;
+    color:rgba(12, 12, 12, 0.916)
+}
+
+
+/*page carte barre ou trait discret en bas des boutons de selection des supplements*/
+.carte-main .supplement-category3 {
+    width: 100%;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #d8d2c8;
+}
+
+
+/*page carte barre ou trait discret en bas des boutons de selection des desserts*/
+.carte-main .dessert-category2{
+    width: 100%;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #d8d2c8;
+}
+
+
+/* page connexion */
+.connexion-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/* connexion groupe de formulaire */
+.connexion-main .form-group {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* connexion formulaire Titre */
+.connexion-main .titre {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* connexion formulaire Légende*/   
+.connexion-main .legend {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px;
+  background-color: #f5f5f5;
+}
+
+/*connexion formulaire Étiquettes */
+.connexion-main .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* connexion formulaire Champs de saisie */
+.connexion-main .form-group input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+ 
+/*connexion formulaire reset password*/
+.connexion-main .reset-password {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/*connexion lien de connexion*/
+.connexion-link {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #280ae8;
+  text-decoration: underline;
+}
+
+/*connexion bouton submit*/
+.connexion-main .submit {
+ width: 50%;/*pour que le bouton ne prenne pas toute la largeur du formulaire*/
+   display: block;/*pour que le bouton soit centré dans le formulaire*/
+   margin: 20px auto;
+   text-align: center;/*pour que le texte du bouton soit centré*/
+  padding: 12px;
+  background-color: #280ae8;
+  color: rgb(226, 234, 7);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/*connexion bouton submit survol*/
+.connexion-main .submit:hover {
+  background-color: #f43b03;
+  color: #030114;
+  font-weight: bold;
+}
+
+/* page livraison */
+.livraison-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+/*livraison cartes*/
+.livraison-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    grid-template-rows: auto;
+    border: 1px solid #f70505;
+    border-radius: 10px;
+}
+
+/*livraison carte article*/
+.livraison-cards > article {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #666;
+    border-radius: 0.5rem;
+    background-color: #fff;
+}
+
+/*livraison image*/
+.livraison-cards .livraison-image {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* livraison groupe de formulaire */
+.livraison-main .form-group {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* livraison formulaire Titre */
+.livraison-main .titre {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* livraison formulaire Légende*/   
+.livraison-main .legend {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px;
+  background-color: #f5f5f5;
+}
+
+/* livraison formulaire Étiquettes */
+.livraison-main .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+/* livraison formulaire Champs de saisie */
+.livraison-main .form-group input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* livraison formulaire zone de texte */
+.livraison-main .form-group textarea {
+  width: 100%;
+  max-width: 100%;
+  min-height: 120px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+/*livraison bouton submit*/
+.livraison-main .submit {
+  width: 50%;
+  display: block;
+  margin: 20px auto;
+  padding: 12px;
+  background-color: #280ae8;
+  color: rgb(226, 234, 7);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/*livraison bouton submit survol*/
+.livraison-main .submit:hover {
+  background-color: #f43b03;
+  color: #030114;
+  font-weight: bold;
+}
+
+/* page avis */
+.avis-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/* page evenement */
+.evenement-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/* evenement groupe de formulaire */
+.evenement-main .form-group {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* evenement formulaire Titre */
+.evenement-main .titre {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* evenement formulaire Légende*/   
+.evenement-main .legend {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px;
+  background-color: #f5f5f5;
+}
+
+/* evenement formulaire Étiquettes */
+.evenement-main .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+
+/*evenement formulaire option valeur */
+.evenement-main select:invalid {/*choisir select comme option valeur est par défaut vide à cause de value=""*/
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    padding: 12px;
+    font-size: 16px; 
+    border: 1px solid #cccccc;
+    
+}
+
+/* evenement formulaire Champs de saisie */
+.evenement-main .form-group input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/*evenement bouton submit*/
+.evenement-main .submit {
+  width: 50%;
+  display: block;
+  margin: 20px auto;
+  padding: 12px;
+  background-color: #280ae8;
+  color: rgb(226, 234, 7);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/*evenement bouton submit survol*/
+.evenement-main .submit:hover {
+  background-color: #f43b03;
+  color: #030114;
+  font-weight: bold;
+}
+
+/* page commande */
+.commande-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/* page reservation */
+.reservation-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}   
+
+/* style commun header*/
+.site-header {
+    background-color: #f1e107;
+    padding: 1rem;
+    text-align: left;
+    color: #280ae8;
+}
+
+/* style commun header titre*/
+.site-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* style commun header paragraphe*/
+.site-header p {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+ /*style commun logo*/
+.site-logo {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* style commun navigation principale, barre de navigation */
+.site-nav {
+    background-color: #0e1107;
+    color: #fff;
+    padding: 1rem;
+   
+}
+
+/* style commun navigation principale liste ul */
+.site-nav .site-nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: nowrap;/*Empêche les liens de passer à la ligne. */
+    overflow-x: auto;/* Permet de faire défiler la navigation si elle dépasse. */
+    flex-direction: row;
+    justify-content: space-between;/*les éléments sont répartis dans le conteneur avec un espace égal entre eux*/
+    align-items: center;/* les éléments sont centrés verticalement dans le conteneur */
+    background-size: cover;
+}
+
+/* style commun navigation principale liste li */
+.site-nav .site-nav-list li {
+    white-space: nowrap;
+    margin-right: 0.5rem;
+;
+}
+
+/* style commun navigation principale lien */
+.site-nav .site-nav-list li a {
+    color: rgb(243, 5, 239);
+    text-decoration: underline;
+    margin-right: -0.0001rem;
+    align-items: right; 
+}
+
+/* style commun navigation principale lien survol */
+
+.site-nav ul li a:hover {
+    color: #e7cc02;
+    text-decoration: none;
+}
+
+/* style commun navigation principale lien actif */
+
+.site-nav .site-nav-item {
+    margin-right: 0;
+    flex: 0 0 auto;/*Empêche chaque élément de la navigation de rétrécir. */
+}
+
+/*style commun footer*/
+.site-footer {
+    background-color: #f1e107;
+    text-align: center;
+    padding: 1rem;
+    margin: 0;
+    font-size: 0.875rem;
+    color: #280ae8;
+}
+
+/*index accueil */
+#accueil {
+    background-color: #f5f5f5;
+    padding: 2rem;
+    text-align: center;
+}
+/*index accueil titre*/
+#accueil h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #f80303;
+    stroke: 15px #000000;
+
+}
+
+/*index accueil paragraphe*/
+#accueil p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/*index accueil bouton en lien*/
+#accueil a{
+    background-color: #1e07ee;
+    color: #f8ec06;
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/*index accueil bouton en lien survol*/
+#accueil a:hover {
+    background-color: #f44e07;
+    color: #0e1107;
+    font-weight: bold;
+}
+
+/*index section container1*/
+#section-container1 {
+   
+    text-align: left;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+ 
+/*index section container2*/
+#section-container1 h2{
+    color: #f92d04;
+    margin-bottom: 0.5rem;
+}
+
+/*index section container2*/
+#section-container1 section {
+    background-color: #f5f5f5;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f70505;
+}
+
+/*index section container2 titre*/
+#section-container2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #f80303;
+}
+
+/*index section container2 paragraphe*/
+#section-container1 p {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/*index section container2 titre*/
+#section-container2 h4 {
+ color: #f80303
+  
+}
+
+/*index section container2 paragraphe*/
+#section-container2 p, span {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color:#000000;
+    font-size: 16px;
+    text-align: center;
+}
+
+/*menu image*/
+#menu .menu-image {
+    display:block;
+    width: calc(50% + 2rem);
+    max-width: 100%;
+    height: auto;
+    margin: 1rem -1rem -1rem;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0 0 5px 5px;
+    height: auto;
+}
+
+/*menu mettre les images à droite des textes*/
+#menu .menu-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "titre image"
+        "description image"
+        "prix image";
+    gap: 0.5rem 1rem;
+    align-items: center;
+}
+
+/*menu element et et titre*/
+#menu .menu-item h3 {
+    grid-area: titre;
+    
+}
+
+/*menu p description */
+#menu .menu-item p:first-of-type {
+    grid-area: description;
+}
+
+/*menu p prix */
+#menu .menu-item p:last-of-type {
+    grid-area: prix;
+}
+
+/*menu image à droite des textes*/
+#menu .menu-item .menu-image {
+    grid-area: image;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+/* Aligne le lien vers la carte complète à côté du titre « Notre Carte ». */
+.index-body #menu .index-carte-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* Garde le lien compact et sur une seule ligne à côté du titre. */
+.index-body #menu .index-carte-heading .carte-page-link {
+    margin: 0;
+    padding: 0.6rem 1rem;
+    white-space: nowrap;
+}
+
+#index-body #menu .index-carte-heading .carte-page-link:hover {
+    background-color: #f44e07;
+    color: #0e1107;
+    font-weight: bold;
+}
+
+/*livraison imgage*/
+#section-container2 .delivery-image {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "titre image"
+        "description image"
+        "prix image";
+    gap: 0.5rem 1rem;
+    align-items: center;
+}
+
+/* livraison h4 titre */
+#section-container2 .delivery h4 {
+    grid-area: titre;
+   
+}
+
+/*livraison image encadrage*/
+#section-container2 .delivery-image {
+    grid-area: image;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+
+/*avis mis en colonne*/
+#section-container2 .review-p {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "titre image"
+        "description image"
+        "prix image";
+    gap: 0.5rem 1rem;
+    align-items: center;
+}
+
+/*avis image encadrage*/
+#section-container2 .review-image {
+    grid-area: image;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+/*avis h4 titre*/
+#section-container2 .review h4 {
+    grid-area: titre;
+}
+
+/*evenements image au-dessus de la liste*/
+#section-container2 #evenements .event-image {
+    display: block;
+    width: 100%;
+    max-width: 900px;/*adapter la largeur de l'image à la largeur du conteneur parent*/
+    height: auto;
+    margin: 0 auto 1rem;
+}
+ 
+
+
+
+/*affiche le feeling du client sous son avis*/
+.review span {
+    display: block;
+}
+
+/*index section container2 liste ul*/
+#evenements ul,
+#contact ul {/*pour envelever les puces et les marges par défaut des listes ul et li*/
+    list-style: none;
+    padding-left: 0;
+    color: #000000;
+    text-align: center;
+}
+
+/*index section container2 liste li*/
+#section-container2 h2 {
+    color: #280ae8;
+}
+
+/*evenement body*/
+.evenement-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/*livraison body*/
+.livraison-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+/*avis body*/
+.avis-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/*index conteneur principal*/
+.index-main {
+    padding: 2rem;
+}
+
+/*index body*/
+.index-body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/*panier-detail conteneur principal*/
+.panier-detail-main {
+    padding: 2rem;
+}
+
+/*livraison conteneur principal*/
+.livraison-main {
+    padding: 2rem;
+}
+
+/*reservation conteneur principal*/
+.reservation-main {
+    padding: 2rem;
+}
+
+/*apropos conteneur principal*/
+.apropos-main {
+    padding: 2rem;
+}
+
+/*apropos image*/
+.apropos-image {
+    display: block;
+    width: calc(100% + 2rem);
+    max-width: none;
+    height: auto;
+    margin: 1rem -1rem -1rem;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0 0 5px 5px;
+    margin-bottom: 2rem;
+   
+}   
+
+/* connexion conteneur principal */
+.connexion-main {
+    padding: 2rem;
+}
+
+/*evenement conteneur principal*/
+.evenement-main {
+    padding: 2rem;
+}
+
+/*evenement image*/
+.evenement-image {
+    display: block;
+    width: 100%;
+    height: 24rem;
+    object-fit: cover;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
+/*evenement carte*/
+.evenement-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    border: 1px solid #f70505;
+    border-radius: 10px;
+    overflow: hidden;
+}
+/*evenement hero*/
+.evenement-hero {
+    display: grid;
+}
+
+/* Place l'image et le texte dans la même cellule pour les superposer. */
+.evenement-hero > .evenement-image,
+.evenement-hero > .evenement-card-text {
+    grid-area: 1 / 1;
+}
+
+/* Le voile sombre garde le texte lisible sur la photo. */
+.evenement-card-text {
+    z-index: 1;/*place le bloc .evenement-card-text devant l'image*/
+    align-self: center;
+    justify-self: center;
+    width: calc(100% - 2rem);
+    max-width: 50rem;
+    padding: 1rem;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.65);
+    border-radius: 8px;
+}
+
+/*evenement carte titre*/
+.evenement-card-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+/*evenement liste ul*/
+
+.evenement-main #evenements .evenement-card-text ul {
+    list-style: none;
+    padding-left: 0;
+    color: #ffffff;
+}
+
+/*evenement liste li*/
+.evenement-card-text li + li {
+    margin-top: 0.5rem;
+}
+
+/*test pour ecran 600px*/
+@media (max-width: 600px) {
+    /* La photo plus haute laisse de la place au texte sur petit écran. */
+    .evenement-image {
+        height: 32rem;
+    }
+
+    .evenement-card-text {
+        padding: 0.75rem;
+    }
+}
+
+/*evenement p*/
+.evenement-card p {
+    font-size: 1.12rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+
+}
+
+/*evenement main p*/
+.evenement-main p {
+    font-size: 1.12rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    padding-top: 0.5rem;
+}   
+
+/*carte conteneur principal*/
+.carte-main {
+    padding: 2rem;
+}
+
+/*avis conteneur principal*/
+.avis-main {
+    padding: 2rem;
+}
+
+/*style commun navigation lien*/
+.site-nav .site-nav-link {
+    color: rgb(247, 3, 157);
+    text-decoration: none;
+    margin-right: 1rem;
+}
+
+/*style commun navigation secondaire*/
+.site-nav[aria-label="Navigation secondaire"] {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 0 0 auto;
+    justify-content: center;
+    gap: 0.5rem 0.00001rem;
+   align-items: center;
+   background-color: #0e1107;
+}
+
+/*style commun navigation secondaire lien*/
+.site-nav[aria-label="Navigation secondaire"] .site-nav-link {
+    color: rgb(243, 6, 215);
+    text-decoration: none;
+    margin-right: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+/*tyle commun navigation secondaire survol*/
+.site-nav[aria-label="Navigation secondaire"] .site-nav-link:hover {
+    text-decoration: underline;
+    color: #fbef06;
+    
+}
+
+/*image hero index*/
+.site-image {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/*apropos conteneur principal*/
+#section-container1 #about {
+    border: none;
+    overflow: hidden;/*pour que l'image ne dépasse pas du conteneur*/
+}
+
+/*apropos image*/
+.about-image {
+    display: block;
+    width: calc(100% + 2rem);
+    max-width: none;
+    height: auto;
+    margin: 1rem -1rem -1rem;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0 0 5px 5px;
+   
+}
+
+/*carte conteneur principal*/   
+.carte-main {
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    grid-template-rows: auto;
+    border: 1px solid #f70505;
+    border-radius: 10px;
+}
+
+/* commande conteneur principal */
+.commande-main {
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    grid-template-rows: auto;
+    border: 1px solid #f70505;
+    border-radius: 10px;
+}
+
+/*commande cartes*/
+.commande-cards {
+    display: grid;
+    grid-template-columns: repeat(5, (0, 1fr));
+    gap: 2rem;
+    grid-template-rows: auto;
+    border: 1px solid #f70505;
+    border-radius: 10px;
+}
+
+/* reservation groupe de formulaire */
+.reservation-main .form-group {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* reservation formulaire Titre */
+.reservation-main .titre {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* reservation formulaire Légende*/   
+.reservation-main .legend {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px;
+  background-color: #f5f5f5;
+}
+
+/* reservation formulaire Étiquettes */
+.reservation-main .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* reservation formulaire Champs de saisie */
+.reservation-main .form-group input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/*reservation formulaire champ de date */
+.reservation-main #date {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/*reservation formulaire champ d'heure*/
+.reservation-main #time {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}   
+
+/*reservation bouton submit*/
+.reservation-main .submit {
+  width: 50%;/*pour que le bouton ne prenne pas toute la largeur du formulaire*/
+  display: block;/*pour que le bouton soit centré dans le formulaire*/
+  margin: 20px auto;
+  text-align: center;/*pour que le texte du bouton soit centré*/
+  padding: 12px;
+  background-color: #280ae8;
+  color: rgb(226, 234, 7);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/*reservation bouton submit survol*/
+.reservation-main .submit:hover {
+  background-color: #f43b03;
+  color: #030114;
+  font-weight: bold;
+}
+
+/*avis formulaire*/
+.avis-main .form-group {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* avis formulaire Titre */
+.avis-main .titre {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* avis formulaire Légende */   
+.avis-main .legend {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px;
+  background-color: #f5f5f5;
+}
+
+/*avis formulaire étiquettes*/
+.avis-main .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/*avis formulaire champs de saisie*/
+.avis-main .form-group input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/*avis formulaire zone de message*/
+.avis-main .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/*avis formulaire zone de message*/
+.avis-main .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/*avis formulaire bouton*/
+.avis-main .submit {
+  width: 50%;
+  display: block;
+  margin: 20px auto;    
+  padding: 12px;
+  background-color: #280ae8;
+  color: rgb(226, 234, 7);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/*avis formulaire bouton survol*/
+.avis-main .submit:hover {
+  background-color: #f43b03;
+  color: #030114;
+  font-weight: bold;
+}
+
+/*contact image*/
+.contact-image {
+    display: block;
+    width: calc(100% + 2rem);
+    max-width: none;
+    height: auto;
+    margin: 1rem -1rem -1rem;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0 0 5px 5px;
+   
+}
+
+/*contact main abaissement du footer*/
+.contact-body .contact-main {
+    flex: 1;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 1fr);
+    gap: 2rem;
+    grid-template-rows: auto;
+}
+
+/* commande formuliaire */
+.commande-main .form {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+
+}
+
+/* commande formulaire Titre */
+.commande-main .titre {
+  text-align: left;
+  margin-bottom: 20px;
+
+} 
+
+/*commande paragraphe*/
+.commande-main p {
+    text-align: left;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/*comande formulaire etiquette */
+.commande-main .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/*commande formulaire libéllé statut */
+.commande-main label[for="statut"] {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    
+}
+
+/*commande formulaire champs de saisie */
+.commande-main .form-group input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/*commande formulaire id commande */
+.commande-main .form-group #commande {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/*commande group de formulaire*/
+.commande-main .form-group {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/*commande formulaire statut */
+.commande-main .form-control {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/*comande formulaire statut etiquette*/
+.commande-main .select#statut {
+     display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/*commande formulaire bouton */
+.commande-main .submit {
+    width: 50%;/*pour que le bouton ne prenne pas toute la largeur du formulaire*/
+    display: block;/*pour que le bouton soit centré dans le formulaire*/
+    margin: 20px auto;
+    text-align: center;/*pour que le texte du bouton soit centré*/
+    padding: 12px;
+    background-color: #280ae8;
+    color: rgb(226, 234, 7);
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Survol du bouton commande */
+.commande-main .submit:hover {
+    background-color: #f43b03;
+    color: #030114;
+    font-weight: bold;
+}
+
+/*commande formulaire submit, liens: pour enlever le soulignement dans tous les états du lien en bouton */
+.commande-main a.submit:link,
+.commande-main a.submit:visited,
+.commande-main a.submit:hover,
+.commande-main a.submit:focus,
+.commande-main a.submit:active {
+  text-decoration: none;
+}   
+
+/*command-detail bouton */
+.command-detail-main .btn {
+    width: 50%;
+   display: block;
+   margin: 20px auto;
+    padding: 12px;
+    background-color: #280ae8;
+    color: rgb(226, 234, 7);
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    align-items: center;
+}
+
+/* command-detail bouton survol */
+.command-detail-main .btn:hover {
+    background-color: #f43b03;
+    color: #030114;
+    font-weight: bold;
+}
+
+/*command-detail table*/
+.command-detail-main table {
+    caption-side: bottom;/*legende à mettre en bas du tableau*/
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    border: 0.5cap solid #ccc;/*0.5cap = 0.5 /* 0.5cap correspond à la moitié de la hauteur des lettres majuscules de la police.*/
+    padding: 10px;
+}
+
+/*command-detail table th td*/
+.command-detail-main table th,
+.command-detail-main table td {/*pour faire les cellules du tableau de la même taille, on applique les mêmes styles aux th et td*/
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin: 20px;
+}
+
+/*command-detail h2*/
+.command-detail-main h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/*command-detail p*/
+.command-detail-main p{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/*command-detail ul*/
+.command-detail-main ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+/*panier-detail bouton */
+.panier-detail-main .btn {
+   width: 50%;/*pour que le bouton ne prenne pas toute la largeur du formulaire*/
+   display: block;/*pour que le bouton soit centré dans le formulaire*/
+   margin: 20px auto;
+   text-align: center;/*pour que le texte du bouton soit centré*/
+    padding: 12px;
+    background-color: #280ae8;
+    color: rgb(226, 234, 7);
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* panier-detail bouton survol */
+.panier-detail-main .btn:hover {
+    background-color: #f43b03;
+    color: #030114;
+    font-weight: bold;
+}
+
+/*panier-detail table*/
+.panier-detail-main table {
+    caption-side: bottom;/*legende en bas du tableau*/
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    width: 100%;
+    border-collapse: collapse;/*pour affiche 2 lignes comme une seule*/
+    margin-bottom: 20px;
+    border: 0.5cap solid #ccc;/*0.5cap correspond à la hauteur des lettres majuscules de la police*/
+    padding: 10px;
+}
+
+/*panier-detail table th td*/   
+.panier-detail-main table th,
+.panier-detail-main table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+/*panier-detail h2*/
+.panier-detail-main h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/*panier-detail p*/
+.panier-detail-main p{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/*panier-detail ul*/
+.panier-detail-main ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+/*page panier-detail body*/
+.panier-detail-body {
+    background-color: #f5f5f5;
+    padding: 20px;
+    margin: 20px;
+}
+
+/*panier-detail conteneur principal*/
+.panier-detail-main {
+    background-color: #ffffff;
+    padding: 20px;
+    margin: 20px;
+    color: #342d2d;
+
+
+}
+
+/* resetpassword groupe de formulaire */
+.resetpassword-main .form-group {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* resetpassword formulaire Titre */
+.resetpassword-main .titre {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* resetpassword formulaire Légende*/
+.resetpassword-main .legend {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px;
+  background-color: #f5f5f5;
+}
+
+/* resetpassword formulaire Étiquettes */
+.resetpassword-main .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* resetpassword formulaire Champs de saisie */
+.resetpassword-main .form-group input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/*resetpassword formulaire champ de date */
+.resetpassword-main #date {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/*resetpassword formulaire champ d'heure*/
+.resetpassword-main #time {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}   
+
+/*resetpassword bouton submit*/
+.resetpassword-main .submit {
+  width: 50%;/*pour que le bouton ne prenne pas toute la largeur du formulaire*/
+   display: block;/*pour que le bouton soit centré dans le formulaire*/
+   margin: 20px auto;
+   text-align: center;/*pour que le texte du bouton soit centré*/
+  padding: 12px;
+  background-color: #280ae8;
+  color: rgb(226, 234, 7);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/*resetpassword bouton submit survol*/
+.resetpassword-main .submit:hover {
+  background-color: #f43b03;
+  color: #030114;
+  font-weight: bold;
+}
+
+/* index: navigation pleine largeur sans défilement horizontal */
+.index-body .site-header > .site-nav,
+.index-body .site-footer > .site-nav[aria-label="Navigation secondaire"] {
+    width: calc(100% + 2rem);
+    margin-left: -1rem;
+}
+/* index: navigation pleine largeur sans défilement horizontal */
+.index-body .site-header > .site-nav .site-nav-list {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+}
+
+/* index: navigation pleine largeur sans défilement horizontal */
+.index-body .site-header > .site-nav .site-nav-list li {
+    margin-right: 0;
+}
+/* index: navigation pleine largeur sans défilement horizontal */
+.index-body .site-footer > .site-nav[aria-label="Navigation secondaire"] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.5rem 1rem;
+}
+/*retrait du padding du header*/
+.index-body .site-header {
+    padding-bottom: 0;
+}
+
+/* Le bouton burger (entier) est masqué par défaut et affiché sur les petits écrans. */
+.index-header-top .menu-button {
+    display: none;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/*Place les trois barres de l'icône (burger) les unes sous les autres. */
+.index-header-top .menu-button .burger-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Dessine chaque barre de l'icône burger. les trois elements span*/
+.index-header-top .menu-button .burger-icon span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #333333;
+    border-radius: 3px;
+}
+
+/* Ajoute un contour visible lorsque le bouton burger est sélectionné au clavier. */
+.index-header-top .menu-button:focus-visible {
+    outline: 3px solid #280ae8;
+    outline-offset: 3px;
+}
+/* Sur les petits écrans, le logo et le bouton burger sont alignés sur la même ligne. */
+@media (max-width: 600px) {
+    /* Aligne le logo et le bouton burger sur une même ligne sur téléphone. */
+    .index-body .site-header > .index-header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    /* Réduit le titre pour laisser assez de place à l'icône. */
+    .index-body .site-header > .index-header-top h1 {
+        flex: 1;
+        margin: 0;
+        font-size: 1.5rem;
+        text-align: left;
+    }
+
+    .index-body .site-header > .index-header-top .site-logo {
+        margin: 0;
+    }
+
+    /* Place le bouton burger à droite du logo. */
+    .index-body .site-header > .index-header-top .menu-button {
+        display: block;
+        flex: none;
+        margin: 0;
+    }
+
+    .index-body .site-header > .index-page-nav.menu-toggle-ready .site-nav-list:not(.open) {
+        display: none;
+    }
+
+    .index-body .site-header > .index-page-nav.menu-toggle-ready .site-nav-list.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        overflow: visible;
+    }
+
+    .index-body .site-header > .index-page-nav .site-nav-list li {
+        margin-right: 0;
+    }
+
+    .index-body .site-header > .index-page-nav .site-nav-list li a {
+        display: block;
+        padding: 0.5rem;
+    }
+}
+
+/* Sur grand écran, place les liens de l'index à droite du logo. */
+@media (min-width: 1000px) {
+    .index-body .site-header {
+        /* La colonne gauche contient le logo ; la colonne droite contient les liens. */
+        display: grid;
+        grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.8fr);
+
+        /* Le logo et l'accroche sont empilés à gauche, la navigation occupe la droite. */
+        grid-template-areas:
+            "brand navigation"
+            "tagline navigation";
+        align-items: center;
+        column-gap: 2rem;
+    }
+
+    /* Associe le conteneur du logo à la zone « logo » de la grille. */
+    .index-body .site-header > .index-header-top {
+        grid-area: brand;
+    }
+
+    /* Place le texte d'accueil sous le logo. */
+    .index-body .site-header > p {
+        grid-area: tagline;
+        margin-bottom: 0;
+    }
+
+    /* Place les liens du header dans la colonne de droite. */
+    .index-body .site-header > .index-page-nav {
+        grid-area: navigation;
+        width: auto;
+        margin: 0;
+    }
+
+    .index-body .site-header > .index-page-nav .site-nav-list {
+        justify-content: flex-end;
+    }
+}
+
+/*adaptation du padding du footer*/
+.index-body .site-footer {
+    padding-top: 0;
+    padding-bottom: 1rem;
+}
+
+/* Afficher le mot de passe, cibler la class connexion de la page d'inscription */
+.connexion-main .form-group label.show-password {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    font-weight: normal;
+}
+
+.connexion-main .form-group label.show-password input {
+    width: auto;
+    margin: 0;
+    padding: 0;
+}

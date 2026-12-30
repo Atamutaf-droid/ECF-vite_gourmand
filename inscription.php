@@ -9,99 +9,154 @@ if (empty($_SESSION["csrf"])) {
 $erreurs = [];
 $succes = false;
 
+// Valeurs affichées de nouveau dans le formulaire en cas d'erreur (sauf le mot de passe)
+$nom = $prenom = $telephone = $email = $adresse = $ville = $pays = "";
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    if (!hash_equals($_SESSION["csrf"], $_POST["csrf"] ?? "")) {
+    
+// protège contre un formulaire envoyé depuis un autre site (CSRF)
+    if (!hash_equals($_SESSION["csrf"], $_POST["csrf"] ?? "")) { 
         die("Requête invalide.");
     }
 
+
+// Lire les champs du formulaire (trim enlève les espaces autour)
     $nom = trim($_POST["nom"] ?? "");
     $prenom = trim($_POST["prenom"] ?? "");
     $telephone = trim($_POST["telephone"] ?? "");
-    $email = trim($_POST["email"] ?? "");
-    $adresse = trim($_POST["adresse_postale"] ?? "");
+    $email = trim($_POST["email"] ?? ""); 
+    $adresse = trim($_POST["adresse_postale"] ?? ""); 
     $ville = trim($_POST["ville"] ?? "");
     $pays = trim($_POST["pays"] ?? "");
+
+// Pas de trim sur le mot de passe : un espace peut en faire partie
     $mdp = $_POST["password"] ?? "";
 
-    if ($nom === "" || $prenom === "" || $telephone === "" || $adresse === "" || $ville === "" || $pays === "") {
-        $erreurs[] = "Tous les champs sont obligatoires.";
+    if ($nom === "" || $prenom === "" || $telephone === "" || $adresse === "" || $ville === "" || $pays === "") { // Vérifier si tous les champs obligatoires sont remplis
+        $erreurs[] = "Tous les champs sont obligatoires."; // Ajouter un message d'erreur si des champs sont vides
     }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreurs[] = "Adresse e-mail invalide.";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { // Vérifier si l'adresse e-mail est valide
+        $erreurs[] = "Adresse e-mail invalide."; // Ajouter un message d'erreur si l'adresse e-mail n'est pas valide
     }
-    $regle = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{10,}$/';
-    if (!preg_match($regle, $mdp)) {
-        $erreurs[] = "Mot de passe : 10 caractères minimum, avec une majuscule, une minuscule, un chiffre et un caractère spécial.";
+    $regle = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{10,}$/'; // Expression régulière pour vérifier la complexité du mot de passe
+    if (!preg_match($regle, $mdp)) { // Vérifier si le mot de passe respecte les critères de complexité
+        $erreurs[] = "Mot de passe : 10 caractères minimum, avec une majuscule, une minuscule, un chiffre et un caractère spécial."; // Ajouter un message d'erreur si le mot de passe n'est pas conforme
     }
 
-    if (!$erreurs) {
-        $verif = $pdo->prepare("SELECT utilisateur_id FROM utilisateur WHERE email = ?");
+// E-mail déjà utilisé ?
+    if (!$erreurs) { // Si aucune erreur n'a été détectée jusqu'à présent
+        $verif = $pdo->prepare("SELECT utilisateur_id FROM utilisateur WHERE email = ?"); 
         $verif->execute([$email]);
-        if ($verif->fetch()) {
+        if ($verif->fetch()) { 
             $erreurs[] = "Un compte existe déjà avec cet e-mail.";
         }
     }
 
+// Enregistrement avec le rôle "utilisateur"
     if (!$erreurs) {
-        $hash = password_hash($mdp, PASSWORD_DEFAULT);
+        $hash = password_hash($mdp, PASSWORD_DEFAULT); // Hacher le mot de passe pour le stocker en toute sécurité
+ 
+        // Enregistrer le compte avec le rôle "utilisateur", identifié par son libellé.
         $insert = $pdo->prepare(
             "INSERT INTO utilisateur (email, password, nom, prenom, telephone, adresse_postale, ville, pays, role_id)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, (SELECT role_id FROM role WHERE libelle = 'utilisateur'))"
         );
-        $insert->execute([$email, $hash, $nom, $prenom, $telephone, $adresse, $ville, $pays]);
+        $insert->execute([$email, $hash, $nom, $prenom, $telephone, $adresse, $ville, $pays]); 
         $succes = true;
-        // Plus tard : envoi du mail de bienvenue (PHPMailer)
+        // À venir : e-mail de bienvenue
     }
 }
+
+$titrePage = "Créer un compte"; 
+$descriptionPage = "Créez votre compte pour commander nos menus"; 
+$classeBody = "connexion-body"; 
+include "header.php"; 
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Créer un compte</title>
-</head>
-<body>
-    <main>
-        <h1>Créer un compte</h1>
 
-        <?php if ($succes): ?>
-            <p>Votre compte a été créé. <a href="login.php">Se connecter</a></p>
-        <?php else: ?>
-            <?php foreach ($erreurs as $e): ?>
-                <p role="alert"><?= htmlspecialchars($e) ?></p>
-            <?php endforeach; ?>
+    <main class="connexion-main">
+        <section id="register">
+            <h2 class="titre">Créer un compte</h2>
 
-            <form method="post" action="inscription.php">
-                <input type="hidden" name="csrf" value="<?= $_SESSION["csrf"] ?>">
+            <?php if ($succes): ?>
+                <p class="message-succes" role="status">
+                    Votre compte a été créé. <a href="login.php">Se connecter</a>
+                </p>
+            <?php else: ?>
 
-                <label for="nom">Nom</label>
-                <input type="text" id="nom" name="nom" required>
+                <?php if ($erreurs): ?>
+                    <div class="message-erreur" role="alert">
+                        <ul>
+                            <?php foreach ($erreurs as $e): ?>
+                                <li><?= htmlspecialchars($e) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
 
-                <label for="prenom">Prénom</label>
-                <input type="text" id="prenom" name="prenom" required>
+            
+                <fieldset>
 
-                <label for="telephone">Numéro de GSM</label>
-                <input type="tel" id="telephone" name="telephone" required>
+                    <form action="inscription.php" method="post">
+                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION["csrf"]) ?>">
 
-                <label for="email">Adresse e-mail</label>
-                <input type="email" id="email" name="email" required>
+                        <div class="form-group">
+                            <label for="nom">Nom:</label>
+                            <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($nom) ?>" autocomplete="family-name" required />
+                        </div>
 
-                <label for="adresse_postale">Adresse postale</label>
-                <input type="text" id="adresse_postale" name="adresse_postale" required>
+                        <div class="form-group">
+                            <label for="prenom">Prénom:</label>
+                            <input type="text" id="prenom" name="prenom" value="<?= htmlspecialchars($prenom) ?>" autocomplete="given-name" required />
+                        </div>
 
-                <label for="ville">Ville</label>
-                <input type="text" id="ville" name="ville" required>
+                        <div class="form-group">
+                            <label for="telephone">Numéro de GSM:</label>
+                            <input type="tel" id="telephone" name="telephone" value="<?= htmlspecialchars($telephone) ?>" autocomplete="tel" required />
+                        </div>
 
-                <label for="pays">Pays</label>
-                <input type="text" id="pays" name="pays" required>
+                        <div class="form-group">
+                            <label for="email-register">Email:</label>
+                            <input type="email" id="email-register" name="email" value="<?= htmlspecialchars($email) ?>" autocomplete="email" required />
+                        </div>
 
-                <label for="password">Mot de passe</label>
-                <input type="password" id="password" name="password" required minlength="10">
+                        <div class="form-group">
+                            <label for="adresse_postale">Adresse postale:</label>
+                            <input type="text" id="adresse_postale" name="adresse_postale" value="<?= htmlspecialchars($adresse) ?>" autocomplete="street-address" required />
+                        </div>
 
-                <button type="submit">Créer mon compte</button>
-            </form>
-        <?php endif; ?>
+                        <div class="form-group">
+                            <label for="ville">Ville:</label>
+                            <input type="text" id="ville" name="ville" value="<?= htmlspecialchars($ville) ?>" autocomplete="address-level2" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pays">Pays:</label>
+                            <input type="text" id="pays" name="pays" value="<?= htmlspecialchars($pays) ?>" autocomplete="country-name" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password-register">Mot de passe:</label>
+                            <input type="password" id="password-register" name="password" minlength="10"
+                                   autocomplete="new-password" aria-describedby="aide-mdp" required />
+                            <p id="aide-mdp" class="aide">
+                                10 caractères minimum, avec une majuscule, une minuscule, un chiffre et un caractère spécial.
+                            </p>
+                           <label class="show-password">
+                            <input type="checkbox" id="afficherPassword">
+                            <span>Afficher le mot de passe</span>       
+                             </label>
+
+                        </div>
+
+                        <button class="submit" type="submit">Créer un compte</button>
+                    </form>
+                </fieldset>
+
+            <?php endif; ?>
+        </section>
+
+        <a class="connexion-link" href="login.php">Déjà un compte ? Connectez-vous ici</a>
     </main>
-</body>
-</html>
+
+
+<?php include "footer.php"; ?>

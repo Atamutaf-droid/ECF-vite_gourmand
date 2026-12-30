@@ -1,20 +1,26 @@
 <?php
+// menus.php : liste des menus.
+// Version provisoire : elle lit encore la table de test "menus".
+// Elle sera remplacée quand la vraie structure (table "menu", thèmes, régimes...) sera créée.
+
+session_start();
 require "connexion.php";
 
-$requete = $pdo->query("SELECT titre, description, prix FROM menus");
-$menus = $requete->fetchAll(PDO::FETCH_ASSOC);
+$menus = $pdo->query("SELECT titre, description, prix FROM menus")->fetchAll(PDO::FETCH_ASSOC);
+
+$titrePage = "Nos menus";
+$descriptionPage = "Découvrez nos menus";
+include "header.php";
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Nos menus</title>
-</head>
-<body>
-    <?php foreach ($menus as $menu): ?>
-        <h2><?= htmlspecialchars($menu["titre"]) ?></h2>
-        <p><?= htmlspecialchars($menu["description"]) ?></p>
-        <p><?= htmlspecialchars($menu["prix"]) ?> €</p>
+
+<main>
+    <?php foreach ($menus as $menu): ?> 
+        <article>
+            <h2><?= htmlspecialchars($menu["titre"]) ?></h2>
+            <p><?= htmlspecialchars($menu["description"]) ?></p>
+            <p><?= htmlspecialchars($menu["prix"]) ?> €</p>
+        </article>
     <?php endforeach; ?>
-</body>
-</html>
+</main>
+
+<?php include "footer.php"; ?>
